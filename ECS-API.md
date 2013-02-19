@@ -183,8 +183,9 @@ Create new community.
 	name			# Community name
 	email			# community email
 	displayname		# The human-friendly community name
+        leader                  # Email address or id for the new community's leader
 
-The `name` should only contain characters a-z and numbers, should not start with a number. Email address is usually formed as `name` + site's default email domain.
+The `name` should only contain characters a-z and numbers, should not start with a number. Email address is usually formed as `name` + site's default email domain. `email` and `leader` parameter are mandatory. 
 
 ### reset-password
 
