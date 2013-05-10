@@ -196,3 +196,174 @@ Sent a password reset token to a user at specified email address.
 	email			# email address to send the token to
 
 Returns json object with password reset token issued.
+
+
+### list-threads
+
+List all discussion threads in a community.
+
+**NOTE: Message text is not sanitized, and might contain sensitive information such as users' email addresses or other details. Never, ever, expose the content of the message to the open internet. Authors of messages believed that the community is protected and the content was shared only with their fellow community members.**
+
+The operation supports paging for improved performance.
+
+#### Parameters
+
+    Page                                # page number to display; defaults to 1
+    PageSize                            # number of results per page; defaults to 50
+    SortOrder                           # ASC or DESC sort order; defaults to DESC
+    SortField                           # Field to use to sort results. Defaults to 'LastModified'
+                                        # Possible values are: LastModified, CreatedOn, DisplayName
+
+Returns a json object with a list of all threads. Each object contains the full text of the latest message in the thread. For threads with more than one message, use the value of `ShortUri` field to pull a complete list of messages with `read-thread` command.
+
+`ShortUri` values in properties can be used to render a short link to a resource in the form `https://site-url/?shortUri` (that is, shortUri as a parameter name, without value).
+
+    {
+        "ItemCount": 10,
+        "TotalItemCount": 31,
+        "Page": 1,
+        "PageSize": 10,
+        "SortField": "LastChange",
+        "SortOrder": "DESC",
+        "Threads": [
+            {
+                "ShortUri": "...",
+                "DisplayName": "...",
+                "ParentCommunityShortUri": "...",
+                "LatestMessageShortUri": "...",
+                "LatestMessageText": "...",
+                "LatestMessageCreatorDisplayName": "...",
+                "LatestMessageCreatorShortUri": "...",
+                "LastChange": "2011-04-08T17:07:28.5530000Z",
+                "CreatedOn": "2011-04-08T17:07:28.5530000Z",
+                "MessageCount": 1,
+                "MessageShortUriList": "...",
+                "ContributorList": "..."
+            },
+            ...
+           ]
+    }
+### read-thread
+
+Read all messages in a single thread.
+
+**NOTE: Message text is not sanitized, and might contain sensitive information such as users' email addresses or other details. Never, ever, expose the content of the message to the open internet. Authors of messages believed that the community is protected and the content was shared only with their fellow community members.** 
+
+The operation supports paging for improved performance.
+
+#### Parameters
+
+    Thread                              # use ShortUri value from a result obtained by running list-threads
+    Page                                # page to display; defaults to 1
+    PageSize                            # number of results per page; defaults to 50
+    SortOrder                           # ASC or DESC sort order; defaults to DESC
+    SortField                           # possible values are: LastModified, CreatedOn, DisplayName; defaults to 'LastModified'
+
+Returns a json object with a list of messages in the thread. Message text is not processed in any way, and might contain original carriage returns (`\n`).
+
+    {
+        "ItemCount": 10,
+        "TotalItemCount": 15,
+        "Page": 1,
+        "PageSize": 10,
+        "SortField": "LastChange",
+        "SortOrder": "DESC",
+        "Messages": [
+            {
+                "MessageID": "...",
+                "ShortUri": "...",
+                "DisplayName": "...",
+                "Text": "..",
+                "CreatorDisplayName": "...",
+                "CreatorShortUri": "...",
+                "Created": "2011-03-14T01:42:41.6770000Z",
+                "OrdinalNumber": 1
+            }
+         ]
+    }
+
+### list-recent-contributions
+
+List recent discussions and resources. Behaves the same as the list of recent items on the community homepage.
+
+#### Parameters
+
+    include                # comma-separated list of list names to return.
+                           # valid values are discussions and resources
+                           # if omitted, the result both discussions and resources
+      
+    max                    # maximum number of items per list to return; defaults to 10
+    
+Returns a json object with one or two lists of recent resources. The lists are **always** sorted in descending order of last modification.
+
+`ShortUri` values in properties can be used to render a short link to a resource in the form `https://site-url/?shortUri` (that is, shortUri as a parameter name, without value).
+
+    {
+       ItemCount:20,
+       SortOrder:"DESC",
+       SortField:"LastChange",
+       Discussions:[
+          {
+             ShortUri:"...",
+             DisplayName:"...",
+             ParentCommunityShortUri:"...",
+             LatestMessageShortUri:"...",
+             LatestMessageText:"... ",
+             LatestMessageCreatorDisplayName:"...",
+             LatestMessageCreatorShortUri:"...",
+             LastChange:"2011-04-08T17:07:28.5530000Z",
+             CreatedOn:"2011-04-08T17:07:28.5530000Z",
+             MessageCount:1,
+             MessageShortUriList:"Contributor1ShortUri,Contributor2ShortUri,Contributor3ShortUri",
+             ContributorList:"Contributor1DisplayName|Contributor2DisplayName|Contributor3DisplayName|..."
+          }
+       ],
+       Resources:[
+          {
+             DisplayName:"...",
+             ContentType:"document",
+             ShortUri:"...",
+             MediaType:"application/msword",
+             Size:830464,
+             Created:"2011-10-26T19:48:33.3800000Z"
+          }
+       ]
+    }
+
+
+### search
+
+Search community.
+
+**NOTE: Text in search results is not sanitized, and might contain sensitive information such as users' email addresses or other details. Never, ever, expose the content of the message to the open internet. Authors of messages believed that the community is protected and the content was shared only with their fellow community members.** 
+
+#### Parameters
+
+    q                         # search query, url encoded
+    Page                      # result page to return
+    PageSize                  # maximum items per page
+    
+Returns a json object containing an array of search results:
+    
+    {
+        ItemCount: 74,
+        TotalItemCount: 74,
+        Page: 1,
+        PageSize: 10000,
+        SortField: "LastChange",
+        SortOrder: "ASC",
+        Messages: [{
+            ShortUri: "...",
+            DisplayName: "...",
+            Text: "...",
+            Meta: {
+                ContentType: "discussion",
+                Creator: "...",
+                CreatorShortUri: "...",
+                CreatedOn: "2008-10-27T07:40:00.2030000Z",
+                HasAttachment: false
+            }
+        },
+        ...
+        ]
+    }
