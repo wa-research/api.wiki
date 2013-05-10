@@ -288,9 +288,9 @@ List recent discussions and resources. Behaves the same as the list of recent it
 
 #### Parameters
 
-    include                # comma-separated list of list names to return.
-                           # valid values are discussions and resources
-                           # if omitted, the result both discussions and resources
+    include                # comma-separated list of list names to return
+                           # valid values are 'discussions' and 'resources'
+                           # if omitted, the result includes both discussions and resources
       
     max                    # maximum number of items per list to return; defaults to 10
     
