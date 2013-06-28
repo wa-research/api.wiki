@@ -197,6 +197,24 @@ Sent a password reset token to a user at specified email address.
 
 Returns json object with password reset token issued.
 
+### import-message
+
+Imports a message into Discussions archive, without sending an email to members.
+
+#### Parameters
+
+    Subject                             # message subject; mandatory
+    Text                                # message text - will be stored literally, without any further processing; mandatory
+    CreatorEmail                        # email address of the original message creator
+                                        # the system will try to look up an existing member by the email address provided
+    CreatorDisplayName                  # creator display name - will be used only if the member profile with CreatorEmail does not exist
+    ThreadId                            # optional thread Id to associate the message with.
+                                        # if not provided, the message will be added to the most recent thread with the same subject
+                                        # or a new thread will be created
+    CreatedOn                           # message creation date in ISO8601 format: YYYY-MM-DDTHH:MM:SS - the date is assumed to be UTC
+                                        # if this parameter value is not specified, or is invalid, creation date will be set to current date and time 
+
+Returns a json object with the ID of the newly inserted message, the ID of the thread it belongs to, creator ID, and the creation date assigned to the message.
 
 ### list-threads
 
