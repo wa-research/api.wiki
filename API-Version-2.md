@@ -8,18 +8,19 @@ Each community has its own API endpoint, accessible at `{/community/path}/__api/
 
 ## Authentication
 
-The API expects all requests to be signed. The signature is a hash of a api client's key, a secret, and a request time. The signed call must contain the following HTTP headers:
+The API expects all requests to be signed. The signature is a hash of your api key, the secret, a request path, and a request time. To sign a request, concatenate the path to the API operation, api key, secret, and the request time (in ISO format) and hash with SHA1. Concatenation of values should be without any delimiters, and should be in this order:
+
+    Authorization = SHA1(operation_path + api_key + secret + request_time)
+
+Supplied time parameter must be within 2 minutes of the server time, otherwise the request will fail. The robust way to send requests is to request the server time before signing and issuing each API operation.
+
+A signed request must contain the following HTTP headers:
 
     Authorization
     Path
     X-ECS-Api-Key
     X-ECS-Api-RequestTime
 
-To sign a request, concatenate the path to the API operation, api key, secret, and the request time (in ISO format) and hash with SHA1. Concatenation of values should be without any delimiters, and should be in this order:
-
-    SHA1(operation_path + api_key + secret + request_time)
-
-Supplied time parameter must be within 2 minutes of the server time, otherwise the request will fail. The robust way to send requests is to request the server time before signing and issuing each API operation.
 
 ### Example
 
@@ -30,7 +31,6 @@ A server application has been assigned an api key `app1` with secret `3a9a833ff7
 The application will then issue the request with the following headers in the request:
 
     GET /community1/__api/v2/stats/basic
-    
     Accept: application/json 
     Authorization: 564103ddca2c289f7c67d55dfd7793a4aba53a69
     Path: /community1/__api/v2/stats/basic
