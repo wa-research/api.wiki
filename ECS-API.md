@@ -1,6 +1,6 @@
 ### API endpoint
 
-The API HTTP endpoint for all requests is **http://ECS_URL/__api/v1/*operation-name***
+The API HTTP endpoint for all requests is **http://ECS_URL/__api/v1/operation-name**
 
 ### Mandatory Parameters
 
